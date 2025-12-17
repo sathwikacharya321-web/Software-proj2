@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Food Ordering System</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    table { border-collapse: collapse; width: 70%; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+    th { background-color: #ff5722; color: white; }
+    button { padding: 6px 12px; }
+  </style>
+</head>
+<body>
+
+<h1>Online Food Ordering System</h1>
+<button onclick="loadMenu()">Load Food Menu</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>Food Item</th>
+      <th>Price (₹)</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="menu">
+    <tr><td colspan="3">No items loaded</td></tr>
+  </tbody>
+</table>
+
+<h3 id="orderStatus"></h3>
+
+<script>
+  async function loadMenu() {
+    const res = await fetch("/backend/food-menu.json");
+    const data = await res.json();
+
+    const tbody = document.getElementById("menu");
+    tbody.innerHTML = "";
+
+    data.forEach(item => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${item.name}</td>
+          <td>${item.price}</td>
+          <td><button onclick="placeOrder('${item.name}')">Order</button></td>
+        </tr>
+      `;
+    });
+  }
+
+  function placeOrder(itemName) {
+    document.getElementById("orderStatus").innerText =
+      "Order placed successfully for: " + itemName;
+  }
+</script>
+
+</body>
+</html>
